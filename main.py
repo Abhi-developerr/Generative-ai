@@ -17,4 +17,10 @@ template = ChatPromptTemplate.from_messages([
 prompt = template.invoke({"subject": "Generative AI", "topic": "Generative AI"})
 
 result = model.invoke(prompt)
-print((result.content))
+print(result.content)
+
+print(result.response_metadata)
+
+print(result.usage_metadata)
+
+print(result.tool_calls)
