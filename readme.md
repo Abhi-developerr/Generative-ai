@@ -1,15 +1,19 @@
-# Generative AI Example
+# Generative AI examples
 
-A simple Python example that uses LangChain and Google's Gemini models to generate a plain-language explanation of Generative AI.
+A collection of small Python command-line examples that use LangChain and Google's Gemini models.
 
-## Features
+## Examples
 
-- Loads configuration from a local `.env` file
-- Uses `ChatGoogleGenerativeAI` to call a Gemini model
-- Uses `ChatPromptTemplate` to structure the system and user prompts
-- Prints the model's response to the terminal
+| Script | Description |
+| --- | --- |
+| `main.py` | Sends a prompt asking Gemini to explain Generative AI, then prints the response and response metadata. |
+| `DynamicPrompt.py` | Builds a prompt from subject and topic template variables and prints Gemini's explanation. |
+| `SimpleConsoleBasedAiChatBot.py` | Runs a console chatbot that keeps the conversation in chat history. |
+| `Mini_ai_interview_assistant.py` | Starts an interactive mock interview for a chosen topic, difficulty, and language. |
 
-## Prerequisites
+The chatbot and interview assistant run until you enter `exit`.
+
+## Requirements
 
 - Python 3.10 or newer
 - A Google AI API key
@@ -30,7 +34,7 @@ A simple Python example that uses LangChain and Google's Gemini models to genera
    .\venv\Scripts\Activate.ps1
    ```
 
-3. Install the required packages:
+3. Install the dependencies:
 
    ```powershell
    pip install langchain-google-genai langchain-core python-dotenv
@@ -42,47 +46,23 @@ A simple Python example that uses LangChain and Google's Gemini models to genera
    GOOGLE_API_KEY=your_api_key_here
    ```
 
-   Get an API key from Google AI Studio. Never commit `.env` or share your API key publicly.
+   Get an API key from Google AI Studio. Keep your key private and do not commit `.env`.
 
-## Usage
+## Run an example
 
-Run the example:
+Run any script from the project root:
 
 ```powershell
 python main.py
+python DynamicPrompt.py
+python SimpleConsoleBasedAiChatBot.py
+python Mini_ai_interview_assistant.py
 ```
 
-The script asks the configured Gemini model to explain Generative AI in simple terms and prints the response.
+The chatbot asks for messages in the console. The interview assistant first asks for an interview topic, difficulty level, and language, then asks questions one at a time.
 
-## How It Works
+## Configuration
 
-[main.py](./main.py) performs these steps:
+All scripts load environment variables from `.env` and use the `gemini-3.5-flash-lite` model. To use another Gemini model, change the `model` argument in the script you want to run.
 
-1. Loads environment variables with `python-dotenv`.
-2. Initializes `ChatGoogleGenerativeAI` with the configured model.
-3. Creates a system and human prompt with `ChatPromptTemplate`.
-4. Sends the prompt to Gemini and prints the generated content.
-
-## Project Structure
-
-```text
-Generative-ai/
-|-- main.py
-|-- readme.md
-|-- .env
-|-- .gitignore
-`-- venv/
-```
-
-## Customization
-
-You can change the prompt by editing the subject and topic values in [main.py](./main.py):
-
-```python
-prompt = template.invoke({
-    "subject": "Generative AI",
-    "topic": "Generative AI"
-})
-```
-
-To use a different Gemini model, update the `model` argument passed to `ChatGoogleGenerativeAI`.
+In `main.py` and `DynamicPrompt.py`, you can edit the prompt's subject and topic to try a different explanation.
