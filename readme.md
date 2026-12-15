@@ -10,8 +10,11 @@ A collection of small Python command-line examples that use LangChain and Google
 | `DynamicPrompt.py` | Builds a prompt from subject and topic template variables and prints Gemini's explanation. |
 | `SimpleConsoleBasedAiChatBot.py` | Runs a console chatbot that keeps the conversation in chat history. |
 | `Mini_ai_interview_assistant.py` | Starts an interactive mock interview for a chosen topic, difficulty, and language. |
+| `DocumentChunkingPipeline.py` | Loads a PDF and splits its pages into chunks with metadata. |
 
 The chatbot and interview assistant run until you enter `exit`.
+
+To process a PDF, run `python DocumentChunkingPipeline.py` and enter its path when prompted.
 
 ## Requirements
 
@@ -37,7 +40,7 @@ The chatbot and interview assistant run until you enter `exit`.
 3. Install the dependencies:
 
    ```powershell
-   pip install langchain-google-genai langchain-core python-dotenv
+   pip install langchain-google-genai langchain-core python-dotenv langchain-community langchain-text-splitters pypdf
    ```
 
 4. Create a `.env` file in the project root and add your Google AI API key:
