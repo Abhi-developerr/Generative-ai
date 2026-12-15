@@ -10,6 +10,7 @@ A collection of small Python command-line examples that use LangChain and Google
 | `DynamicPrompt.py` | Builds a prompt from subject and topic template variables and prints Gemini's explanation. |
 | `SimpleConsoleBasedAiChatBot.py` | Runs a console chatbot that keeps the conversation in chat history. |
 | `Mini_ai_interview_assistant.py` | Starts an interactive mock interview for a chosen topic, difficulty, and language. |
+| `Semantic_search.py` | Indexes a PDF and searches it using Google's Gemini embedding model. |
 | `DocumentChunkingPipeline.py` | Loads a PDF and splits its pages into chunks with metadata. |
 
 The chatbot and interview assistant run until you enter `exit`.
@@ -18,7 +19,7 @@ To process a PDF, run `python DocumentChunkingPipeline.py` and enter its path wh
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10 or 3.11 (recommended for the current Chroma dependencies)
 - A Google AI API key
 
 ## Setup
@@ -30,17 +31,22 @@ To process a PDF, run `python DocumentChunkingPipeline.py` and enter its path wh
    cd Generative-ai
    ```
 
-2. Create and activate a virtual environment:
+2. Install Python 3.11, then create and activate a fresh virtual environment:
 
    ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
+   py install 3.11
+   py -3.11 --version
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
    ```
+
+   If you already created a virtual environment with a newer Python version, use a
+   new directory such as `.venv` rather than reusing that environment.
 
 3. Install the dependencies:
 
    ```powershell
-   pip install langchain-google-genai langchain-core python-dotenv langchain-community langchain-text-splitters pypdf
+   pip install langchain-google-genai langchain-core python-dotenv langchain-community langchain-chroma langchain-text-splitters pypdf
    ```
 
 4. Create a `.env` file in the project root and add your Google AI API key:
@@ -60,12 +66,13 @@ python main.py
 python DynamicPrompt.py
 python SimpleConsoleBasedAiChatBot.py
 python Mini_ai_interview_assistant.py
+python Semantic_search.py
 ```
 
 The chatbot asks for messages in the console. The interview assistant first asks for an interview topic, difficulty level, and language, then asks questions one at a time.
 
 ## Configuration
 
-All scripts load environment variables from `.env` and use the `gemini-3.5-flash-lite` model. To use another Gemini model, change the `model` argument in the script you want to run.
+All scripts load environment variables from `.env`. Chat examples use the `gemini-3.5-flash-lite` model, while `Semantic_search.py` uses Google's `gemini-embedding-001` embeddings. To use another Gemini chat model, change the `model` argument in the script you want to run.
 
 In `main.py` and `DynamicPrompt.py`, you can edit the prompt's subject and topic to try a different explanation.
