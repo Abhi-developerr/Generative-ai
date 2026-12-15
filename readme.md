@@ -12,6 +12,7 @@ A collection of small Python command-line examples that use LangChain and Google
 | `Mini_ai_interview_assistant.py` | Starts an interactive mock interview for a chosen topic, difficulty, and language. |
 | `Semantic_search.py` | Indexes a PDF and searches it using Google's Gemini embedding model. |
 | `DocumentChunkingPipeline.py` | Loads a PDF and splits its pages into chunks with metadata. |
+| `youtube-RAG- Chatbot/app.py` | Runs a Streamlit chatbot that answers questions and summarizes a YouTube video's authorized transcript. |
 
 The chatbot and interview assistant run until you enter `exit`.
 
@@ -70,6 +71,27 @@ python Semantic_search.py
 ```
 
 The chatbot asks for messages in the console. The interview assistant first asks for an interview topic, difficulty level, and language, then asks questions one at a time.
+
+## Run the YouTube RAG chatbot
+
+The YouTube chatbot uses Google Gemini for chat and embeddings. Install its dependencies and start the Streamlit app from the project folder:
+
+```powershell
+cd "youtube-RAG- Chatbot"
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Create `youtube-RAG- Chatbot/.env` with your Google AI API key:
+
+```dotenv
+GOOGLE_API_KEY=your_api_key_here
+# Optional: GOOGLE_MODEL=gemini-3.5-flash-lite
+```
+
+Open the Streamlit URL shown in the terminal, enter a YouTube URL or video ID, and process the video. The app fetches Hindi or English captions when available. You can also upload an authorized transcript JSON file; use videos and transcripts only when you have permission.
+
+The app uses `gemini-3.5-flash-lite` for chat and `models/gemini-embedding-001` for transcript embeddings. Do not commit the `.env` file or share your API key.
 
 ## Configuration
 
